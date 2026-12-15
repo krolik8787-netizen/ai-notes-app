@@ -7,7 +7,11 @@ import androidx.room.PrimaryKey
 data class Note(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val text: String,
+    val createdAt: Long = System.currentTimeMillis(),
     val reminderDate: Long? = null,
     val reminderEnabled: Boolean = false,
-    val createdAt: Long = System.currentTimeMillis()
+    val category: String = "general",
+    val color: Int = 0,
+    val repeatType: String? = null,
+    val repeatInterval: Long? = null
 )
